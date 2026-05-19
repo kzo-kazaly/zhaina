@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧪 Химия Зертханасы — Мектеп</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f0f4f8;
+    color: #2d3748;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background:
+        radial-gradient(ellipse at 15% 25%, rgba(99,179,237,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 75%, rgba(72,187,120,0.10) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 50%, rgba(214,228,255,0.3) 0%, transparent 70%);
+    z-index: -1;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: linear-gradient(90deg, #ffffff, #edf6ff, #ffffff);
+    padding: 10px 20px;
+    border-bottom: 2px solid #4299e1;
+    box-shadow: 0 2px 16px rgba(66,153,225,0.15);
+    text-align: center;
+}
+header h1 {
+    font-size: 1.75em;
+    background: linear-gradient(90deg, #2b6cb0, #3182ce, #2f855a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
+}
+header p {
+    font-size: 0.72em;
+    color: #4a90d9;
+    margin-top: 2px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ===== MAIN GRID ===== */
+.main-grid {
+    display: grid;
+    grid-template-columns: 255px 1fr 305px;
+    gap: 8px;
+    padding: 8px;
+    height: calc(100vh - 68px);
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #e2eaf4; }
+::-webkit-scrollbar-thumb { background: #90b8e0; border-radius: 3px; }
+
+/* ===== LEFT PANEL ===== */
+.chem-panel {
+    background: rgba(255,255,255,0.88);
+    border: 1px solid #bee3f8;
+    border-radius: 12px;
+    overflow-y: auto;
+    padding: 8px;
+    box-shadow: 0 2px 12px rgba(66,153,225,0.08);
+}
+
+.hint-box {
+    background: rgba(66,153,225,0.08);
+    border: 1px solid rgba(66,153,225,0.25);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.68em;
+    color: #2b6cb0;
+    text-align: center;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.category { margin-bottom: 10px; }
+
+.cat-header {
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 0.78em;
+    margin-bottom: 5px;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.cat-acid   { background: linear-gradient(90deg,rgba(229,62,62,.12),rgba(229,62,62,.02)); border-left: 3px solid #e53e3e; color:#c53030; }
+.cat-base   { background: linear-gradient(90deg,rgba(49,130,206,.12),rgba(49,130,206,.02)); border-left: 3px solid #3182ce; color:#2b6cb0; }
+.cat-salt   { background: linear-gradient(90deg,rgba(56,161,105,.12),rgba(56,161,105,.02)); border-left: 3px solid #38a169; color:#276749; }
+.cat-indic  { background: linear-gradient(90deg,rgba(128,90,213,.12),rgba(128,90,213,.02)); border-left: 3px solid #805ad5; color:#553c9a; }
+
+.chem-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 7px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-bottom: 3px;
+    border: 1px solid transparent;
+    transition: all 0.18s;
+    background: rgba(255,255,255,0.6);
+}
+.chem-item:hover { background: rgba(66,153,225,.1); border-color: rgba(66,153,225,.35); }
+.chem-item.sel1  { background: rgba(229,62,62,.10); border-color: #e53e3e; box-shadow: 0 0 8px rgba(229,62,62,.2); }
+.chem-item.sel2  { background: rgba(49,130,206,.10); border-color: #3182ce; box-shadow: 0 0 8px rgba(49,130,206,.2); }
+
+/* ===== CHEMICAL VISUAL ICON ===== */
+.cv {
+    width: 38px; height: 38px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    overflow: hidden;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+}
+
+/* liquid flask shape */
+.cv-liquid {
+    background: var(--c1);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 3px 3px 8px 8px;
+    box-shadow: inset -4px 0 8px rgba(0,0,0,.25), inset 3px 3px 6px rgba(255,255,255,.15);
+}
+.cv-liquid::before {
+    content: '';
+    position: absolute; top: 0; left: 4px; width: 6px; height: 100%;
+    background: rgba(255,255,255,.18);
+    border-radius: 3px;
+}
+
+/* crystal */
+.cv-crystal {
+    background: var(--c1);
+    border: 1px solid rgba(255,255,255,.3);
+    overflow: hidden;
+}
+.cv-crystal::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+        repeating-linear-gradient(45deg, rgba(255,255,255,.2) 0, rgba(255,255,255,.2) 1px, transparent 1px, transparent 5px),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,.1) 0, rgba(255,255,255,.1) 1px, transparent 1px, transparent 5px);
+}
+.cv-crystal::after {
+    content: '';
+    position: absolute; top: 3px; left: 4px; width: 4px; height: 60%;
+    background: rgba(255,255,255,.35);
+    border-radius: 2px;
+    transform: rotate(-20deg);
+}
+
+/* powder */
+.cv-powder {
+    background: var(--c1);
+    border: 1px solid rgba(255,255,255,.2);
+}
+.cv-powder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle 1.5px, rgba(255,255,255,.5) 0%, transparent 100%);
+    background-size: 5px 5px;
+}
+
+/* pellets */
+.cv-pellet {
+    background: var(--c1);
+    border: 1px solid rgba(255,255,255,.25);
+}
+.cv-pellet::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+        radial-gradient(circle 5px at 30% 35%, rgba(255,255,255,.5) 0%, transparent 100%),
+        radial-gradient(circle 4px at 70% 65%, rgba(255,255,255,.4) 0%, transparent 100%),
+        radial-gradient(circle 3px at 50% 20%, rgba(255,255,255,.35) 0%, transparent 100%);
+}
+
+/* indicator liquid */
+.cv-indic {
+    background: var(--c1);
+    border: 1px dashed rgba(255,255,255,.35);
+    border-radius: 3px 3px 8px 8px;
+}
+
+.cv-text {
+    position: relative;
+    font-size: 0.62em;
+    font-weight: bold;
+    color: rgba(255,255,255,.8);
+    text-shadow: 0 1px 2px rgba(0,0,0,.6);
+    z-index: 1;
+    line-height: 1.1;
+    text-align: center;
+}
+
+.ci { flex: 1; min-width: 0; }
+.ci-formula { font-size: .82em; font-weight: bold; color: #2b6cb0; }
+.ci-name { font-size: .62em; color: #718096; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ci-state { font-size: .6em; }
+
+/* ===== CENTER ===== */
+.lab-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+}
+
+/* slot bar */
+.slot-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.85);
+    border: 1px solid #bee3f8;
+    border-radius: 10px;
+    padding: 8px 12px;
+    width: 100%;
+    box-shadow: 0 2px 8px rgba(66,153,225,0.08);
+}
+.slot {
+    flex: 1;
+    border: 2px dashed rgba(100,100,120,.2);
+    border-radius: 8px;
+    min-height: 56px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    gap: 2px;
+    transition: all .25s;
+    padding: 4px;
+}
+.slot1 { border-color: rgba(229,62,62,.4); background: rgba(229,62,62,.05); }
+.slot2 { border-color: rgba(49,130,206,.4); background: rgba(49,130,206,.05); }
+.slot1.filled { border-style: solid; border-color: #e53e3e; box-shadow: 0 0 10px rgba(229,62,62,.15); }
+.slot2.filled { border-style: solid; border-color: #3182ce; box-shadow: 0 0 10px rgba(49,130,206,.15); }
+.slot-lbl { font-size: .6em; color: #a0aec0; }
+.slot-f   { font-size: .92em; font-weight: bold; color: #2d3748; }
+.slot-n   { font-size: .6em; color: #718096; }
+
+.plus { font-size: 1.8em; color: #4299e1; font-weight: bold; flex-shrink: 0; }
+
+/* buttons */
+.btn-row { display: flex; gap: 8px; align-items: center; }
+
+.react-btn {
+    padding: 9px 26px;
+    background: linear-gradient(135deg, #38a169, #3182ce);
+    color: #fff;
+    border: none;
+    border-radius: 22px;
+    font-size: .92em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all .25s;
+    box-shadow: 0 3px 14px rgba(49,130,206,.25);
+    letter-spacing: .5px;
+}
+.react-btn:hover:not(:disabled) { transform: scale(1.06); box-shadow: 0 5px 20px rgba(49,130,206,.4); }
+.react-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+.clear-btn {
+    padding: 7px 16px;
+    background: rgba(229,62,62,.08);
+    color: #c53030;
+    border: 1px solid rgba(229,62,62,.35);
+    border-radius: 18px;
+    font-size: .8em;
+    cursor: pointer;
+    transition: all .2s;
+}
+.clear-btn:hover { background: rgba(229,62,62,.18); }
+
+/* ===== BEAKER ===== */
+.beaker-area {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 60%, #bae6fd 100%);
+    border-radius: 16px;
+    padding: 14px 18px 10px;
+    border: 2px solid #7dd3fc;
+    box-shadow: 0 4px 20px rgba(14,165,233,0.15), inset 0 1px 0 rgba(255,255,255,0.9);
+    width: 100%;
+}
+
+.beaker-wrap {
+    position: relative;
+    width: 170px;
+    height: 210px;
+}
+
+.beaker-svg { width: 170px; height: 210px; position: absolute; top: 0; left: 0; z-index: 5; pointer-events: none; }
+
+/* liquid inside beaker (clipped) */
+.b-liquid {
+    position: absolute;
+    bottom: 14px; left: 17px; right: 17px;
+    height: 0;
+    border-radius: 0 0 16px 16px;
+    transition: height 1.1s ease, background-color 1.2s ease;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* precipitate on bottom */
+.b-precip {
+    position: absolute;
+    bottom: 14px; left: 17px; right: 17px;
+    height: 0;
+    border-radius: 0 0 16px 16px;
+    transition: height 1.8s ease;
+    z-index: 2;
+}
+
+/* bubble container */
+.b-bubbles {
+    position: absolute;
+    bottom: 14px; left: 17px; right: 17px;
+    height: 160px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* steam container */
+.b-steam {
+    position: absolute;
+    bottom: 195px; left: 20px; right: 20px;
+    height: 80px;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 6;
+}
+
+/* equipment shelf */
+.equip-shelf {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 6px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 8px;
+    border: 1px solid rgba(66,153,225,.12);
+    width: 100%;
+    min-height: 40px;
+}
+.equip-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: .62em;
+    color: #4a5568;
+}
+.equip-icon { font-size: 1.8em; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes bubble-rise {
+    0%   { transform: translateY(0) scale(1);   opacity: .7; }
+    80%  { opacity: .4; }
+    100% { transform: translateY(-150px) scale(1.3); opacity: 0; }
+}
+@keyframes steam-up {
+    0%   { transform: translateY(0) scale(1) translateX(0);   opacity: .55; }
+    50%  { transform: translateY(-30px) scale(1.4) translateX(8px);  opacity: .3; }
+    100% { transform: translateY(-70px) scale(1.8) translateX(-5px); opacity: 0; }
+}
+@keyframes settle-down {
+    0%   { transform: translateY(-120px); opacity: 1; }
+    100% { transform: translateY(0);       opacity: .85; }
+}
+@keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20%     { transform: translateX(-6px) rotate(-1deg); }
+    40%     { transform: translateX(6px) rotate(1deg); }
+    60%     { transform: translateX(-4px); }
+    80%     { transform: translateX(4px); }
+}
+@keyframes heatglow {
+    0%,100% { box-shadow: 0 0 12px rgba(220,90,0,.5), 0 0 0 2px rgba(220,90,0,.2); }
+    50%     { box-shadow: 0 0 28px rgba(255,140,0,.75), 0 0 0 4px rgba(255,140,0,.3); }
+}
+
+@keyframes reaction-flash {
+    0%   { background: rgba(250,240,100,0.0); }
+    30%  { background: rgba(250,240,100,0.25); }
+    100% { background: rgba(250,240,100,0.0); }
+}
+@keyframes flame-flicker {
+    0%,100% { transform: scale(1) rotate(-3deg);   opacity: 1; }
+    25%     { transform: scale(1.08) rotate(2deg);  opacity: .9; }
+    50%     { transform: scale(.95) rotate(-1deg);  opacity: 1; }
+    75%     { transform: scale(1.05) rotate(3deg);  opacity: .85; }
+}
+@keyframes pulse-color {
+    0%   { opacity: 0; }
+    100% { opacity: 1; }
+}
+@keyframes pop-in {
+    0%   { transform: scale(0); opacity: 0; }
+    60%  { transform: scale(1.15); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.shaking  { animation: shake .55s ease 2; }
+.glowing  { animation: heatglow 1s ease infinite; }
+.popin    { animation: pop-in .4s ease forwards; }
+
+/* Flame on burner */
+.flame-anim { display: inline-block; animation: flame-flicker .35s ease infinite; }
+
+/* ===== RIGHT PANEL ===== */
+.info-panel {
+    background: rgba(255,255,255,0.88);
+    border: 1px solid #bee3f8;
+    border-radius: 12px;
+    padding: 10px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 2px 12px rgba(66,153,225,0.08);
+}
+
+.info-sec {
+    background: rgba(237,246,255,0.6);
+    border-radius: 8px;
+    padding: 9px 10px;
+    border: 1px solid rgba(66,153,225,.1);
+}
+.info-sec.danger-sec { border-color: rgba(229,62,62,.3); background: rgba(255,245,245,0.6); }
+
+.info-ttl {
+    font-size: .77em;
+    color: #2b6cb0;
+    font-weight: bold;
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 5px;
+}
+.info-ttl.red { color: #c53030; }
+
+.eq-box {
+    background: rgba(235,248,255,0.8);
+    border-radius: 6px;
+    padding: 9px 10px;
+    font-size: .82em;
+    color: #2d3748;
+    border-left: 3px solid #4299e1;
+    line-height: 1.5;
+    word-break: break-word;
+    font-family: 'Courier New', monospace;
+}
+
+.prod-item {
+    display: flex; align-items: flex-start; gap: 7px;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(66,153,225,.1);
+    font-size: .78em;
+}
+.prod-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; }
+
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: .68em;
+    margin: 2px;
+}
+.b-red    { background: rgba(229,62,62,.1); color:#c53030; border:1px solid rgba(229,62,62,.3); }
+.b-orange { background: rgba(221,107,32,.1); color:#c05621; border:1px solid rgba(221,107,32,.3); }
+.b-green  { background: rgba(56,161,105,.1); color:#276749; border:1px solid rgba(56,161,105,.3); }
+.b-blue   { background: rgba(49,130,206,.1); color:#2b6cb0; border:1px solid rgba(49,130,206,.3); }
+
+.cond-row {
+    display: flex; align-items: center; gap: 6px;
+    padding: 5px 10px;
+    background: rgba(235,248,255,0.7);
+    border-radius: 18px;
+    font-size: .75em;
+    border: 1px solid rgba(66,153,225,.15);
+    flex-wrap: wrap;
+    color: #4a5568;
+}
+
+.no-rxn {
+    text-align: center; color: #a0aec0; padding: 20px 10px;
+}
+.no-rxn .big { font-size: 3em; margin-bottom: 10px; }
+.no-rxn p { font-size: .8em; line-height: 1.5; color: #718096; }
+
+/* ph bar */
+.ph-wrap { margin-top: 5px; }
+.ph-bar {
+    height: 14px; border-radius: 7px;
+    background: linear-gradient(90deg,#e53e3e,#dd6b20,#d69e2e,#38a169,#3182ce,#805ad5);
+    position: relative;
+}
+.ph-needle {
+    position: absolute; top: -4px;
+    width: 3px; height: 22px;
+    background: #2d3748; border-radius: 2px;
+    transition: left .6s ease;
+    box-shadow: 0 0 4px rgba(0,0,0,.25);
+}
+.ph-labels {
+    display: flex; justify-content: space-between;
+    font-size: .6em; color: #718096; margin-top: 2px;
+}
+
+/* color-swatch row */
+.color-demo {
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 6px; font-size: .75em;
+}
+.csw {
+    width: 22px; height: 22px; border-radius: 4px;
+    border: 1px solid rgba(0,0,0,.15);
+    flex-shrink: 0;
+    transition: background-color .5s;
+}
+
+/* product color preview box */
+.prod-color-box {
+    margin-top: 6px;
+    padding: 8px;
+    border-radius: 6px;
+    text-align: center;
+    font-size: .72em;
+    font-weight: bold;
+    transition: background-color .8s ease, color .8s ease;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🧪 Химия Зертханасы</h1>
+    <p>Мектептің виртуалды химия кабинеті · 8–11 сыныптар</p>
+</header>
+
+<div class="main-grid">
+
+    <!-- =================== LEFT: CHEMICALS =================== -->
+    <div class="chem-panel" id="chemPanel">
+        <div class="hint-box">
+            💡 <strong>1-ші реактив</strong> таңдаңыз → <strong>2-ші реактив</strong> таңдаңыз → <strong>Реакция жүргіз</strong>
+        </div>
+    </div>
+
+    <!-- =================== CENTER: LAB =================== -->
+    <div class="lab-center">
+
+        <!-- Slot bar -->
+        <div class="slot-bar">
+            <div class="slot slot1" id="slot1">
+                <div class="slot-lbl">1-ші реактив</div>
+                <div style="color:#a0aec0;font-size:.75em;">— таңдалмаған —</div>
+            </div>
+            <div class="plus">+</div>
+            <div class="slot slot2" id="slot2">
+                <div class="slot-lbl">2-ші реактив</div>
+                <div style="color:#a0aec0;font-size:.75em;">— таңдалмаған —</div>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="btn-row">
+            <button class="react-btn" id="reactBtn" disabled onclick="doReact()">
+                ⚗️ Реакция жүргіз
+            </button>
+            <button class="clear-btn" onclick="doClear()">🗑️ Тазала</button>
+        </div>
+
+        <!-- Beaker -->
+        <div class="beaker-area">
+            <div class="beaker-wrap" id="bwrap">
+
+                <!-- Liquid layer -->
+                <div class="b-liquid" id="bLiquid"></div>
+
+                <!-- Precipitate -->
+                <div class="b-precip" id="bPrecip"></div>
+
+                <!-- Bubbles -->
+                <div class="b-bubbles" id="bBubbles"></div>
+
+                <!-- Steam -->
+                <div class="b-steam" id="bSteam"></div>
+
+                <!-- SVG beaker (drawn on top) -->
+                <svg class="beaker-svg" viewBox="0 0 170 210" xmlns="http://www.w3.org/2000/svg">
+                    <!-- body -->
+                    <path d="M32 22 L32 170 Q32 192 85 192 Q138 192 138 170 L138 22 Z"
+                          fill="rgba(219,234,254,0.18)"
+                          stroke="#1e40af" stroke-width="2.5"/>
+                    <!-- rim -->
+                    <rect x="22" y="14" width="126" height="9" rx="3"
+                          fill="rgba(191,219,254,0.45)" stroke="#1e40af" stroke-width="2"/>
+                    <!-- spout -->
+                    <path d="M22 14 Q10 4 4 -2" fill="none" stroke="#1e40af" stroke-width="2.5"/>
+                    <!-- measuring lines -->
+                    <line x1="120" y1="80"  x2="133" y2="80"  stroke="#1e3a8a" stroke-width="1.2"/>
+                    <line x1="120" y1="110" x2="133" y2="110" stroke="#1e3a8a" stroke-width="1.2"/>
+                    <line x1="120" y1="140" x2="133" y2="140" stroke="#1e3a8a" stroke-width="1.2"/>
+                    <line x1="120" y1="165" x2="133" y2="165" stroke="#1e3a8a" stroke-width="1.2"/>
+                    <text x="135" y="83"  fill="#1e3a8a" font-size="8" font-weight="600">150</text>
+                    <text x="135" y="113" fill="#1e3a8a" font-size="8" font-weight="600">100</text>
+                    <text x="135" y="143" fill="#1e3a8a" font-size="8" font-weight="600"> 50</text>
+                    <text x="135" y="168" fill="#1e3a8a" font-size="8" font-weight="600"> 10</text>
+                    <!-- reflection -->
+                    <line x1="42" y1="28" x2="42" y2="182" stroke="rgba(255,255,255,0.5)" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <!-- Equipment shelf -->
+            <div class="equip-shelf" id="equipShelf">
+                <div style="color:#a0aec0;font-size:.68em;">Реактивтерді таңдаңыз...</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- =================== RIGHT: INFO =================== -->
+    <div class="info-panel" id="infoPanel">
+        <div class="no-rxn">
+            <div class="big">⚗️</div>
+            <p>Сол жақтан <strong>екі реактив</strong> таңдаңыз да, <strong style="color:#38a169;">«Реакция жүргіз»</strong> батырмасын басыңыз.</p>
+            <br>
+            <p style="color:#a0aec0;font-size:.85em;">Нәтижесінде: теңдеу, өнімдер, анимация және қажетті жабдықтар көрсетіледі.</p>
+        </div>
+    </div>
+
+</div><!-- /main-grid -->
+
+<script>
+'use strict';
+
+/* ======================================================
+   DATA: CHEMICALS
+====================================================== */
+const chemicals = {
+
+  acids: [
+    { id:'HCl',      formula:'HCl',      name:'Тұз қышқылы',      nameRu:'Соляная к-та',
+      state:'liquid',  danger:'danger',
+      cv:{ type:'liquid',   bg:'rgba(200,230,248,0.55)',  border:'rgba(160,210,240,.6)' },
+      desc:'Түссіз, өткір иісті сұйықтық. Тыныс алу жолдарын тітіркендіреді. 36–38%-дық ерітінді.' },
+
+    { id:'H2SO4',    formula:'H₂SO₄',    name:'Күкірт қышқылы',   nameRu:'Серная к-та',
+      state:'liquid',  danger:'danger',
+      cv:{ type:'liquid',   bg:'rgba(225,242,250,0.65)',  border:'rgba(180,220,240,.6)' },
+      desc:'Майлы, ауыр, түссіз сұйықтық. Суды сіңіреді. Суға қосқанда үлкен жылу бөлінеді.' },
+
+    { id:'HNO3',     formula:'HNO₃',     name:'Азот қышқылы',     nameRu:'Азотная к-та',
+      state:'liquid',  danger:'danger',
+      cv:{ type:'liquid',   bg:'rgba(255,248,150,0.55)',  border:'rgba(220,200,0,.5)' },
+      desc:'Сарғыш-түссіз сұйықтық. Тотықтырғыш. Жарықта ыдырайды.' },
+
+    { id:'CH3COOH',  formula:'CH₃COOH',  name:'Сірке қышқылы',    nameRu:'Уксусная к-та',
+      state:'liquid',  danger:'caution',
+      cv:{ type:'liquid',   bg:'rgba(240,240,235,0.55)',  border:'rgba(200,200,190,.4)' },
+      desc:'Өткір иісті, түссіз сұйықтық. Тамақ өнеркәсібінде қолданылады (E260).' },
+
+    { id:'H3PO4',    formula:'H₃PO₄',    name:'Фосфор қышқылы',   nameRu:'Фосфорная к-та',
+      state:'liquid',  danger:'caution',
+      cv:{ type:'liquid',   bg:'rgba(210,235,210,0.55)',  border:'rgba(150,200,150,.4)' },
+      desc:'Түссіз, тұтқыр сұйықтық. Тыңайтқыштар мен тамақ өнеркәсібінде.' },
+  ],
+
+  bases: [
+    { id:'NaOH',     formula:'NaOH',     name:'Натрий гидроксиді', nameRu:'Едкий натр',
+      state:'solid',   danger:'danger',
+      cv:{ type:'pellet', bg:'linear-gradient(135deg,#fff,#d5d5d5)', border:'rgba(200,200,200,.4)' },
+      desc:'Ақ гигроскопиялық кесектер. «Каустик сода». Суда жылу бөле ериді.' },
+
+    { id:'KOH',      formula:'KOH',      name:'Калий гидроксиді',  nameRu:'Едкое кали',
+      state:'solid',   danger:'danger',
+      cv:{ type:'pellet', bg:'linear-gradient(135deg,#f5f5f5,#c8c8c8)', border:'rgba(190,190,190,.4)' },
+      desc:'Ақ кристаллды кесектер. Суда жақсы ериді.' },
+
+    { id:'CaOH2',    formula:'Ca(OH)₂',  name:'Кальций гидроксиді',nameRu:'Известковая вода',
+      state:'suspension', danger:'safe',
+      cv:{ type:'liquid', bg:'rgba(248,248,248,0.6)',    border:'rgba(200,200,200,.35)' },
+      desc:'Ақ суспензия — «сөнген әк». Известь суы деп те атайды.' },
+
+    { id:'NH4OH',    formula:'NH₄OH',    name:'Аммиак суы',        nameRu:'Гидроксид аммония',
+      state:'liquid',  danger:'caution',
+      cv:{ type:'liquid', bg:'rgba(180,215,240,0.45)',   border:'rgba(130,180,220,.4)' },
+      desc:'Түссіз сұйықтық. Аммиак иісі бар. 25%-дық ерітінді.' },
+
+    { id:'BaOH2',    formula:'Ba(OH)₂',  name:'Барий гидроксиді',  nameRu:'Гидроксид бария',
+      state:'liquid',  danger:'danger',
+      cv:{ type:'liquid', bg:'rgba(200,215,245,0.5)',    border:'rgba(150,170,220,.4)' },
+      desc:'Ақ кристалл немесе сулы ерітінді. Улы зат!' },
+  ],
+
+  salts: [
+    { id:'FeCl3',    formula:'FeCl₃',    name:'Темір(III) хлориді', nameRu:'Хлорид железа(III)',
+      state:'solid',   danger:'caution',
+      cv:{ type:'crystal', bg:'linear-gradient(135deg,#6b3400,#3d1800,#7a3d00,#4e2000)', border:'rgba(140,80,0,.5)' },
+      desc:'Қою қоңыр-қара кристаллдар. Суда ериді → қызыл-қоңыр ерітінді береді.' },
+
+    { id:'CuSO4',    formula:'CuSO₄',    name:'Мыс(II) сульфаты',  nameRu:'Медный купорос',
+      state:'solid',   danger:'caution',
+      cv:{ type:'crystal', bg:'linear-gradient(135deg,#1e88e5,#0d47a1,#42a5f5,#1565c0)', border:'rgba(30,100,200,.5)' },
+      desc:'Ашық-көк кристаллдар. «Мыс купоросы». Жасыл саңырауқұлақтарға қарсы қолданылады.' },
+
+    { id:'NaCl',     formula:'NaCl',     name:'Натрий хлориді',    nameRu:'Ас тұзы',
+      state:'solid',   danger:'safe',
+      cv:{ type:'crystal', bg:'linear-gradient(135deg,#fff,#e0e0e0,#f5f5f5,#d0d0d0)', border:'rgba(200,200,200,.4)' },
+      desc:'Ас тұзы. Ақ кристаллдар. Табиғатта галит минералы ретінде кездеседі.' },
+
+    { id:'Na2CO3',   formula:'Na₂CO₃',   name:'Натрий карбонаты',  nameRu:'Кальцинированная сода',
+      state:'solid',   danger:'safe',
+      cv:{ type:'powder', bg:'linear-gradient(135deg,#e8f5e9,#c8e6c9)', border:'rgba(150,200,150,.3)' },
+      desc:'Ақ ұнтақ. «Кальцийленген сода». Шыны, сабын өндірісінде қолданылады.' },
+
+    { id:'AgNO3',    formula:'AgNO₃',    name:'Күміс нитраты',     nameRu:'Нитрат серебра',
+      state:'solid',   danger:'danger',
+      cv:{ type:'crystal', bg:'linear-gradient(135deg,#f5f5f5,#bdbdbd,#eeeeee,#9e9e9e)', border:'rgba(180,180,180,.5)' },
+      desc:'Ақ кристаллдар. Жарықта қарайиды. Теріні бояйды. Галогендерге сапалық реакция.' },
+
+    { id:'BaCl2',    formula:'BaCl₂',    name:'Барий хлориді',     nameRu:'Хлорид бария',
+      state:'solid',   danger:'danger',
+      cv:{ type:'crystal', bg:'linear-gradient(135deg,#ffffff,#ddd)', border:'rgba(190,190,190,.4)' },
+      desc:'Ақ кристаллдар. ⚠️ УЛТЫ зат! Сульфат-ионына сапалық реакция.' },
+
+    { id:'KMnO4',    formula:'KMnO₄',    name:'Калий перманганаты', nameRu:'Марганцовка',
+      state:'solid',   danger:'caution',
+      cv:{ type:'crystal', bg:'linear-gradient(135deg,#7b1fa2,#4a148c,#9c27b0,#380073)', border:'rgba(100,0,150,.5)' },
+      desc:'Қара-күлгін кристаллдар. «Марганцовка». Дезинфекциялауыш, тотықтырғыш.' },
+
+    { id:'FeSO4',    formula:'FeSO₄',    name:'Темір(II) сульфаты', nameRu:'Купорос железа',
+      state:'solid',   danger:'safe',
+      cv:{ type:'crystal', bg:'linear-gradient(135deg,#66bb6a,#2e7d32,#81c784,#388e3c)', border:'rgba(60,140,60,.5)' },
+      desc:'Жасыл кристаллдар. Суда ериді. Ауада тотығып, Fe₂(SO₄)₃-ке айналады.' },
+
+    { id:'K2Cr2O7',  formula:'K₂Cr₂O₇', name:'Калий дихроматы',   nameRu:'Дихромат калия',
+      state:'solid',   danger:'danger',
+      cv:{ type:'crystal', bg:'linear-gradient(135deg,#ff8f00,#e65100,#ffa000,#bf360c)', border:'rgba(200,80,0,.5)' },
+      desc:'Қызғылт-сары кристаллдар. Канцероген, улы. Тотықтырғыш.' },
+
+    { id:'CaCl2',    formula:'CaCl₂',    name:'Кальций хлориді',   nameRu:'Хлорид кальция',
+      state:'solid',   danger:'safe',
+      cv:{ type:'crystal', bg:'linear-gradient(135deg,#fafafa,#e0e0e0)', border:'rgba(190,190,190,.3)' },
+      desc:'Ақ кристаллдар. Суда жылу бөле ериді. Кептіргіш ретінде қолданылады.' },
+
+    { id:'Na2SO4',   formula:'Na₂SO₄',   name:'Натрий сульфаты',   nameRu:'Сульфат натрия',
+      state:'solid',   danger:'safe',
+      cv:{ type:'crystal', bg:'linear-gradient(135deg,#fff,#ddd)', border:'rgba(190,190,190,.3)' },
+      desc:'Ақ кристаллдар немесе ұнтақ. «Глаубер тұзы» (Na₂SO₄·10H₂O) кристалл түрі.' },
+  ],
+
+  indicators: [
+    { id:'litmus',   formula:'Лакмус',   name:'Лакмус',            nameRu:'Litmus',
+      state:'liquid',  danger:'safe',
+      cv:{ type:'indic', bg:'rgba(123,31,162,0.55)',  border:'rgba(150,50,200,.5)' },
+      desc:'Қышқылда → қызыл; Негізде → көк; Бейтарапта → күлгін. Лишайниктерден алынады.' },
+
+    { id:'phenol',   formula:'Фенол-Ф',  name:'Фенолфталеин',      nameRu:'Phenolphthalein',
+      state:'liquid',  danger:'safe',
+      cv:{ type:'indic', bg:'rgba(240,235,245,0.35)', border:'rgba(180,160,200,.3)' },
+      desc:'Бейтарапта → түссіз; Сілтілі ортада → қарқынды малина-қызыл (pH>8.2).' },
+
+    { id:'methylo',  formula:'МетилОранж',name:'Метил оранж',       nameRu:'Метиловый оранжевый',
+      state:'liquid',  danger:'safe',
+      cv:{ type:'indic', bg:'rgba(255,152,0,0.55)',   border:'rgba(220,120,0,.5)' },
+      desc:'Қышқылда → қызыл (pH<3.1); Негізде → сары (pH>4.4); Аралықта → қызыл-сары.' },
+  ]
+};
+
+/* ======================================================
+   DATA: REACTIONS
+====================================================== */
+const RXN = {
+
+  'FeCl3+NaOH': {
+    eq:'FeCl₃ + 3NaOH → Fe(OH)₃↓ + 3NaCl',
+    products:[
+      { f:'Fe(OH)₃', n:'Темір(III) гидроксиді', s:'↓ қоңыр тұнба', c:'#8B4513' },
+      { f:'NaCl',    n:'Натрий хлориді',         s:'ерітінді',       c:'#bdbdbd' }],
+    fx:'precipitate', precipC:'#8B4513', liqC:'rgba(160,82,30,0.60)',
+    desc:'🟫 <strong>Қоңыр-қызыл</strong> темір(III) гидроксиді тұнбасы бірден түзіледі.',
+    cond:'Бөлме температурасы', heat:false,
+    equip:['beaker','rod','pipette'],
+    safety:'FeCl₃ ерітіндісін теріге тигізбеңіз. Қолғаппен жұмыс жасаңыз.',
+    type:['Ион алмасу','Тұндыру'], phHint: 8
+  },
+
+  'FeCl3+KOH': {
+    eq:'FeCl₃ + 3KOH → Fe(OH)₃↓ + 3KCl',
+    products:[
+      { f:'Fe(OH)₃', n:'Темір(III) гидроксиді', s:'↓ қоңыр тұнба', c:'#8B4513' },
+      { f:'KCl',     n:'Калий хлориді',          s:'ерітінді',       c:'#bdbdbd' }],
+    fx:'precipitate', precipC:'#8B4513', liqC:'rgba(160,82,30,0.60)',
+    desc:'🟫 Қоңыр-қызыл тұнба (Fe(OH)₃) бірден түзіледі.',
+    cond:'Бөлме температурасы', heat:false,
+    equip:['beaker','rod'],
+    type:['Ион алмасу','Тұндыру'], phHint: 8
+  },
+
+  'BaOH2+FeCl3': {
+    eq:'3Ba(OH)₂ + 2FeCl₃ → 2Fe(OH)₃↓ + 3BaCl₂',
+    products:[
+      { f:'Fe(OH)₃', n:'Темір(III) гидроксиді', s:'↓ қоңыр тұнба', c:'#8B4513' },
+      { f:'BaCl₂',   n:'Барий хлориді',          s:'ерітінді',       c:'#bdbdbd' }],
+    fx:'precipitate', precipC:'#8B4513', liqC:'rgba(160,82,30,0.58)',
+    desc:'🟫 Қоңыр-қызыл тұнба түзіледі.',
+    cond:'Бөлме температурасы', heat:false,
+    equip:['beaker','rod'],
+    type:['Ион алмасу','Тұндыру'], phHint: 8
+  },
+
+  'CuSO4+NaOH': {
+    eq:'CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄',
+    products:[
+      { f:'Cu(OH)₂', n:'Мыс(II) гидроксиді',  s:'↓ ашық-көк тұнба', c:'#1e88e5' },
+      { f:'Na₂SO₄',  n:'Натрий сульфаты',       s:'ерітінді',          c:'#bdbdbd' }],
+    fx:'precipitate', precipC:'#1e88e5', liqC:'rgba(30,100,210,0.55)',
+    desc:'💙 <strong>Ашық-көк</strong> мыс(II) гидроксидінің тұнбасы түзіледі.',
+    cond:'Бөлме температурасы', heat:false,
+    equip:['beaker','rod','pipette'],
+    safety:'CuSO₄ улы. Қолғаппен жұмыс жасаңыз.',
+    type:['Ион алмасу','Тұндыру'], phHint: 7
+  },
+
+  'CuSO4+KOH': {
+    eq:'CuSO₄ + 2KOH → Cu(OH)₂↓ + K₂SO₄',
+    products:[
+      { f:'Cu(OH)₂', n:'Мыс(II) гидроксиді',  s:'↓ ашық-көк тұнба', c:'#1e88e5' },
+      { f:'K₂SO₄',   n:'Калий сульфаты',        s:'ерітінді',          c:'#bdbdbd' }],
+    fx:'precipitate', precipC:'#1e88e5', liqC:'rgba(30,100,210,0.55)',
+    desc:'💙 Ашық-көк тұнба түзіледі.',
+    cond:'Бөлме температурасы', heat:false,
+    equip:['beaker','rod'],
+    type:['Ион алмасу','Тұндыру'], phHint: 7
+  },
+
+  'CuSO4+BaOH2': {
+    eq:'CuSO₄ + Ba(OH)₂ → Cu(OH)₂↓ + BaSO₄↓',
+    products:[
+      { f:'Cu(OH)₂', n:'Мыс(II) гидроксиді', s:'↓ көк тұнба', c:'#1e88e5' },
+      { f:'BaSO₄',   n:'Барий сульфаты',      s:'↓ ақ тұнба',  c:'#eeeeee' }],
+    fx:'precipitate', precipC:'#5c9dce', liqC:'rgba(50,110,190,0.52)',
+    desc:'💙 Екі тұнба бір мезгілде түзіледі: <strong>көк</strong> Cu(OH)₂ және <strong>ақ</strong> BaSO₄.',
+    cond:'Бөлме температурасы', heat:false,
+    equip:['beaker','rod'],
+    type:['Ион алмасу','Тұндыру'], phHint: 7
+  },
+
+  'HCl+NaOH': {
+    eq:'HCl + NaOH → NaCl + H₂O  (ΔH = −57 кДж/моль)',
+    products:[
+      { f:'NaCl', n:'Натрий хлориді (ас тұзы)', s:'ерітінді', c:'#bdbdbd' },
+      { f:'H₂O',  n:'Су',                        s:'сұйық',    c:'#bbdefb' }],
+    fx:'neutralization', liqC:'rgba(147,197,253,0.65)',
+    desc:'🌊 Бейтараптану реакциясы. <strong>Жылу бөлінеді</strong> (экзотермиялық). Стакан жылынады.',
+    cond:'Бөлме температурасы', heat:true,
+    equip:['beaker','rod','thermometer'],
+    safety:'Жылу бөлінеді! Шағын мөлшерде жасаңыз.',
+    type:['Бейтараптану','Экзотермиялық'], phHint: 7
+  },
+
+  'HCl+KOH': {
+    eq:'HCl + KOH → KCl + H₂O',
+    products:[
+      { f:'KCl', n:'Калий хлориді', s:'ерітінді', c:'#bdbdbd' },
+      { f:'H₂O', n:'Су',           s:'сұйық',    c:'#bbdefb' }],
+    fx:'neutralization', liqC:'rgba(147,197,253,0.65)',
+    desc:'🌊 Бейтараптану. Жылу бөлінеді.',
+    cond:'Бөлме температурасы', heat:true,
+    equip:['beaker','rod','thermometer'],
+    type:['Бейтараптану','Экзотермиялық'], phHint: 7
+  },
+
+  'HNO3+NaOH': {
+    eq:'HNO₃ + NaOH → NaNO₃ + H₂O',
+    products:[
+      { f:'NaNO₃', n:'Натрий нитраты', s:'ерітінді', c:'#bdbdbd' },
+      { f:'H₂O',   n:'Су',             s:'сұйық',    c:'#bbdefb' }],
+    fx:'neutralization', liqC:'rgba(147,197,253,0.60)',
+    desc:'🌊 Бейтараптану. Жылу бөлінеді.',
+    cond:'Бөлме температурасы', heat:true,
+    equip:['beaker','rod'],
+    type:['Бейтараптану','Экзотермиялық'], phHint: 7
+  },
+
+  'H2SO4+NaOH': {
+    eq:'H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O  (ΔH = −114 кДж/моль)',
+    products:[
+      { f:'Na₂SO₄', n:'Натрий сульфаты', s:'ерітінді', c:'#bdbdbd' },
+      { f:'H₂O',    n:'Су',              s:'сұйық',    c:'#bbdefb' }],
+    fx:'neutralization', liqC:'rgba(147,197,253,0.60)',
+    desc:'🌊 Бейтараптану. <strong>Күшті жылу бөлінеді!</strong> (H₂SO₄ концентрлі болса өте қауіпті).',
+    cond:'Бөлме температурасы', heat:true,
+    equip:['beaker','rod','thermometer'],
+    safety:'Концентрлі H₂SO₄-ті ерітуде АЛДЫМЕН СУҒА ҚЫШҚЫЛ ҚОСЫҢЫЗ, керісінше емес!',
+    type:['Бейтараптану','Экзотермиялық'], phHint: 7
+  },
+
+  'HCl+CaOH2': {
+    eq:'2HCl + Ca(OH)₂ → CaCl₂ + 2H₂O',
+    products:[
+      { f:'CaCl₂', n:'Кальций хлориді', s:'ерітінді', c:'#bdbdbd' },
+      { f:'H₂O',   n:'Су',              s:'сұйық',    c:'#bbdefb' }],
+    fx:'neutralization', liqC:'rgba(186,230,253,0.55)',
+    desc:'🌊 Бейтараптану. «Известь суы» мөлдірленеді (тұнба ериді).',
+    cond:'Бөлме температурасы', heat:false,
+    equip:['beaker','rod'],
+    type:['Бейтараптану'], phHint: 7
+  },
+
+  'CH3COOH+NaOH': {
+    eq:'CH₃COOH + NaOH → CH₃COONa + H₂O',
+    products:[
+      { f:'CH₃COONa', n:'Натрий ацетаты', s:'ерітінді', c:'#bdbdbd' },
+      { f:'H₂O',      n:'Су',             s:'сұйық',    c:'#bbdefb' }],
+    fx:'neutralization', liqC:'rgba(203,213,225,0.55)',
+    desc:'🌊 Бейтараптану. Сірке иісі азаяды. Жылу бөлінеді.',
+    cond:'Бөлме температурасы', heat:true,
+    equip:['beaker','rod'],
+    type:['Бейтараптану','Экзотермиялық'], phHint: 7
+  },
+
+  'HCl+Na2CO3': {
+    eq:'Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑',
+    products:[
+      { f:'NaCl', n:'Натрий хлориді',      s:'ерітінді',  c:'#bdbdbd' },
+      { f:'H₂O',  n:'Су',                  s:'сұйық',     c:'#bbdefb' },
+      { f:'CO₂',  n:'Көмір қышқыл газы', s:'↑ газ',     c:'#90a4ae' }],
+    fx:'gas', liqC:'rgba(147,197,253,0.65)',
+    desc:'💨 <strong>Қатты көпіршу!</strong> CO₂ газы (иіссіз) қарқынды бөлінеді. Ерітінді «қайнайды».',
+    cond:'Бөлме температурасы', heat:false,
+    equip:['beaker','rod'],
+    type:['Ион алмасу','Газ бөліну'], phHint: 6
+  },
+
+  'H2SO4+Na2CO3': {
+    eq:'Na₂CO₃ + H₂SO₄ → Na₂SO₄ + H₂O + CO₂↑',
+    products:[
+      { f:'Na₂SO₄', n:'Натрий сульфаты',   s:'ерітінді', c:'#bdbdbd' },
+      { f:'H₂O',    n:'Су',                 s:'сұйық',   c:'#bbdefb' },
+      { f:'CO₂',    n:'Көмір қышқыл газы', s:'↑ газ',    c:'#90a4ae' }],
+    fx:'gas', liqC:'rgba(147,197,253,0.60)',
+    desc:'💨 Күшті көпіршу. CO₂ газы бөлінеді.',
+    cond:'Бөлме температурасы', heat:false,
+    equip:['beaker','rod'],
+    type:['Ион алмасу','Газ бөліну'], phHint: 6
+  },
+
+  'HNO3+Na2CO3': {
+    eq:'Na₂CO₃ + 2HNO₃ → 2NaNO₃ + H₂O + CO₂↑',
+    products:[
+      { f:'NaNO₃', n:'Натрий нитраты', s:'ерітінді', c:'#bdbdbd' },
+      { f:'CO₂',   n:'Көмір қышқыл газы', s:'↑ газ', c:'#90a4ae' }],
+    fx:'gas', liqC:'rgba(254,249,195,0.70)',
+    desc:'💨 CO₂ газы бөлінеді, күшті көпіршу байқалады.',
+    cond:'Бөлме температурасы', heat:false,
+    equip:['beaker','rod'],
+    type:['Ион алмасу','Газ бөліну'], phHint: 6
+  },
+
+  'AgNO3+HCl': {
+    eq:'AgNO₃ + HCl → AgCl↓ + HNO₃',
+    products:[
+      { f:'AgCl',  n:'Күміс хлориді',  s:'↓ ақ ірімшік тұнба', c:'#f0f0f0' },
+      { f:'HNO₃',  n:'Азот қышқылы',   s:'ерітінді',             c:'#fff9c4' }],
+    fx:'precipitate', precipC:'#e8e8e8', liqC:'rgba(226,232,240,0.55)',
+    desc:'⬜ <strong>Ақ ірімшік тәрізді</strong> AgCl тұнбасы бірден түзіледі. Cl⁻-ионына <strong>сапалық реакция</strong>!',
+    cond:'Бөлме температурасы', heat:false,
+    equip:['beaker','rod','pipette'],
+    safety:'AgNO₃ теріні қара түске бояйды. Қолғаппен жұмыс жасаңыз.',
+    type:['Ион алмасу','Тұндыру','Сапалық реакция'], phHint: 3
+  },
+
+  'AgNO3+H2SO4': {
+    eq:'2AgNO₃ + H₂SO₄ → Ag₂SO₄↓ + 2HNO₃',
+    products:[
+      { f:'Ag₂SO₄', n:'Күміс сульфаты', s:'↓ ақ-сарғыш тұнба', c:'#f5f0d0' }],
+    fx:'precipitate', precipC:'#e8e0a0', liqC:'rgba(254,240,138,0.60)',
+    desc:'🟡 Ақ-сарғыш Ag₂SO₄ тұнбасы түзіледі. SO₄²⁻-ионына сапалық реакция (BaCl₂ дұрысырақ).',
+    cond:'Бөлме температурасы', heat:false,
+    equip:['beaker','rod'],
+    type:['Ион алмасу','Тұндыру'], phHint: 3
+  },
+
+  'BaCl2+H2SO4': {
+    eq:'BaCl₂ + H₂SO₄ → BaSO₄↓ + 2HCl',
+    products:[
+      { f:'BaSO₄', n:'Барий сульфаты', s:'↓ ақ, ерімейтін тұнба', c:'#f5f5f5' },
+      { f:'HCl',   n:'Тұз қышқылы',   s:'ерітінді',               c:'#d0e8f5' }],
+    fx:'precipitate', precipC:'#e0e0e0', liqC:'rgba(203,213,225,0.55)',
+    desc:'⬜ Ақ барий сульфатының тұнбасы бірден түзіледі. SO₄²⁻-ионына <strong>сапалық реакция</strong>!',
+    cond:'Бөлме температурасы', heat:false,
+    equip:['beaker','rod','pipette'],
+    type:['Ион алмасу','Тұндыру','Сапалық реакция'], phHint: 3
+  },
+
+  'BaCl2+Na2SO4': {
+    eq:'BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl',
+    products:[
+      { f:'BaSO₄', n:'Барий сульфаты',  s:'↓ ақ тұнба', c:'#f5f5f5' },
+      { f:'NaCl',  n:'Натрий хлориді',  s:'ерітінді',    c:'#bdbdbd' }],
+    fx:'precipitate', precipC:'#e0e0e0', liqC:'rgba(203,213,225,0.55)',
+    desc:'⬜ Ақ BaSO₄ тұнбасы. SO₄²⁻ анионына сапалық реакция.',
+    cond:'Бөлме температурасы', heat:false,
+    equip:['beaker','rod'],
+    type:['Ион алмасу','Тұндыру'], phHint: 7
+  },
+
+  'BaOH2+H2SO4': {
+    eq:'Ba(OH)₂ + H₂SO₄ → BaSO₄↓ + 2H₂O',
+    products:[
+      { f:'BaSO₄', n:'Барий сульфаты', s:'↓ ақ тұнба', c:'#f5f5f5' },
+      { f:'H₂O',   n:'Су',             s:'сұйық',       c:'#bbdefb' }],
+    fx:'precipitate', precipC:'#e0e0e0', liqC:'rgba(203,213,225,0.55)',
+    desc:'⬜ Ақ тұнба + бейтараптану. Ерітінді электр тогін өткізбей қалады.',
+    cond:'Бөлме температурасы', heat:false,
+    equip:['beaker','rod'],
+    type:['Бейтараптану','Тұндыру'], phHint: 7
+  },
+
+  'FeCl3+NH4OH': {
+    eq:'FeCl₃ + 3NH₄OH → Fe(OH)₃↓ + 3NH₄Cl',
+    products:[
+      { f:'Fe(OH)₃', n:'Темір(III) гидроксиді', s:'↓ қоңыр тұнба', c:'#8B4513' },
+      { f:'NH₄Cl',   n:'Аммоний хлориді',        s:'ерітінді',       c:'#bdbdbd' }],
+    fx:'precipitate', precipC:'#8B4513', liqC:'rgba(160,82,30,0.58)',
+    desc:'🟫 Қоңыр-қызыл тұнба. Аммиак иісі сезілуі мүмкін.',
+    cond:'Бөлме температурасы', heat:false,
+    equip:['beaker','rod'],
+    safety:'NH₄OH өткір иісті. Тяга астінде жасаңыз.',
+    type:['Ион алмасу','Тұндыру'], phHint: 8
+  },
+
+  'FeSO4+NaOH': {
+    eq:'FeSO₄ + 2NaOH → Fe(OH)₂↓ + Na₂SO₄',
+    products:[
+      { f:'Fe(OH)₂', n:'Темір(II) гидроксиді',  s:'↓ жасыл-ақ тұнба', c:'#81c784' },
+      { f:'Na₂SO₄',  n:'Натрий сульфаты',        s:'ерітінді',          c:'#bdbdbd' }],
+    fx:'precipitate', precipC:'#81c784', liqC:'rgba(74,222,128,0.55)',
+    desc:'💚 Жасыл-ақ тұнба. Ауада тотығып → сарғыш-қоңыр Fe(OH)₃ болады.',
+    cond:'Бөлме температурасы', heat:false,
+    equip:['beaker','rod'],
+    type:['Ион алмасу','Тұндыру'], phHint: 8
+  },
+
+  'KMnO4+HCl': {
+    eq:'2KMnO₄ + 16HCl → 2MnCl₂ + 5Cl₂↑ + 2KCl + 8H₂O',
+    products:[
+      { f:'Cl₂',   n:'Хлор газы (улы!)',  s:'↑ сары-жасыл газ', c:'#c5e000' },
+      { f:'MnCl₂', n:'Марганец(II) хлориді', s:'ерітінді',        c:'#f48fb1' }],
+    fx:'gas', liqC:'rgba(163,230,53,0.55)',
+    desc:'☣️ <strong>УЛТЫ</strong> сары-жасыл хлор газы (Cl₂) бөлінеді! ⚠️ Тек тяга астінде!',
+    cond:'Бөлме температурасы (концентрлі HCl)', heat:false,
+    equip:['flask','rod','exhaust'],
+    safety:'⛔ ӨТЕ ҚАУІПТІ! Cl₂ — улы газ. Тек тяга шкафінде! Противогаз пайдаланыңыз!',
+    type:['Тотығу-Тотықсызданыу','Газ бөліну'], phHint: 1
+  },
+
+  'CuSO4+NaCl': {
+    eq:'(реакция жүрмейді — NaCl пен CuSO₄ ерітінділерінде тұнба/газ түзілмейді)',
+    fx:'none',
+    desc:'❌ Бұл реактивтер арасында байқалатын реакция жүрмейді. Иондардың ешқайсысы ерімейтін қосылыс түзбейді.',
+    cond:'—', heat:false, equip:[], type:['Реакция жүрмейді']
+  },
+
+  /* ===== INDICATORS ===== */
+  'HCl+litmus': {
+    eq:'Лакмус (күлгін) + HCl → Лакмус (қызыл)',
+    products:[{ f:'Лакмус', n:'Индикатор', s:'→ ҚЫЗЫЛ', c:'#f44336' }],
+    fx:'colorChange', liqC:'rgba(239,68,68,0.70)',
+    desc:'🔴 Лакмус <strong>қышқыл ортада (pH&lt;7) ҚЫЗЫЛ</strong> боялады. Ортаның сипаттамасы: қышқылдық.',
+    cond:'Бөлме температурасы', heat:false, equip:['beaker','rod'],
+    type:['Индикатор реакциясы'], phHint: 2
+  },
+  'H2SO4+litmus': {
+    eq:'Лакмус + H₂SO₄ → Лакмус (қызыл)',
+    products:[{ f:'Лакмус', n:'Индикатор', s:'→ ҚЫЗЫЛ', c:'#f44336' }],
+    fx:'colorChange', liqC:'rgba(239,68,68,0.70)',
+    desc:'🔴 Лакмус қышқыл ортада ҚЫЗЫЛ боялады.',
+    cond:'Бөлме температурасы', heat:false, equip:['beaker','rod'],
+    type:['Индикатор'], phHint: 1
+  },
+  'HNO3+litmus': {
+    eq:'Лакмус + HNO₃ → Лакмус (қызыл)',
+    products:[{ f:'Лакмус', n:'Индикатор', s:'→ ҚЫЗЫЛ', c:'#f44336' }],
+    fx:'colorChange', liqC:'rgba(239,68,68,0.70)',
+    desc:'🔴 Лакмус қышқыл ортада ҚЫЗЫЛ боялады.',
+    cond:'Бөлме температурасы', heat:false, equip:['beaker','rod'],
+    type:['Индикатор'], phHint: 2
+  },
+  'litmus+NaOH': {
+    eq:'Лакмус (күлгін) + NaOH → Лакмус (көк)',
+    products:[{ f:'Лакмус', n:'Индикатор', s:'→ КӨК', c:'#1565c0' }],
+    fx:'colorChange', liqC:'rgba(37,99,235,0.65)',
+    desc:'🔵 Лакмус <strong>сілтілі ортада (pH&gt;7) КӨК</strong> боялады.',
+    cond:'Бөлме температурасы', heat:false, equip:['beaker','rod'],
+    type:['Индикатор'], phHint: 13
+  },
+  'litmus+KOH': {
+    eq:'Лакмус + KOH → Лакмус (көк)',
+    products:[{ f:'Лакмус', n:'Индикатор', s:'→ КӨК', c:'#1565c0' }],
+    fx:'colorChange', liqC:'rgba(37,99,235,0.65)',
+    desc:'🔵 Лакмус сілтілі ортада КӨК боялады.',
+    cond:'Бөлме температурасы', heat:false, equip:['beaker','rod'],
+    type:['Индикатор'], phHint: 13
+  },
+  'litmus+CaOH2': {
+    eq:'Лакмус + Ca(OH)₂ → Лакмус (көк)',
+    products:[{ f:'Лакмус', n:'Индикатор', s:'→ КӨК', c:'#1565c0' }],
+    fx:'colorChange', liqC:'rgba(37,99,235,0.65)',
+    desc:'🔵 Лакмус сілтілі ортада КӨК боялады.',
+    cond:'Бөлме температурасы', heat:false, equip:['beaker','rod'],
+    type:['Индикатор'], phHint: 12
+  },
+  'litmus+BaOH2': {
+    eq:'Лакмус + Ba(OH)₂ → Лакмус (көк)',
+    products:[{ f:'Лакмус', n:'Индикатор', s:'→ КӨК', c:'#1565c0' }],
+    fx:'colorChange', liqC:'rgba(37,99,235,0.65)',
+    desc:'🔵 Лакмус сілтілі ортада КӨК боялады.',
+    cond:'Бөлме температурасы', heat:false, equip:['beaker','rod'],
+    type:['Индикатор'], phHint: 13
+  },
+
+  'NaOH+phenol': {
+    eq:'Фенолфталеин + NaOH → малина-қызыл',
+    products:[{ f:'Фенолфталеин', n:'Индикатор', s:'→ МАЛИНА-ҚЫЗЫЛ', c:'#e91e63' }],
+    fx:'colorChange', liqC:'rgba(219,39,119,0.70)',
+    desc:'💗 Фенолфталеин <strong>сілтілі ортада (pH&gt;8.2) МАЛИНА (қарқынды қызыл)</strong> боялады! Ең ашық реакция.',
+    cond:'Бөлме температурасы', heat:false, equip:['beaker','rod'],
+    type:['Индикатор'], phHint: 13
+  },
+  'KOH+phenol': {
+    eq:'Фенолфталеин + KOH → малина-қызыл',
+    products:[{ f:'Фенолфталеин', n:'Индикатор', s:'→ МАЛИНА', c:'#e91e63' }],
+    fx:'colorChange', liqC:'rgba(219,39,119,0.70)',
+    desc:'💗 Фенолфталеин сілтілі ортада МАЛИНА боялады!',
+    cond:'Бөлме температурасы', heat:false, equip:['beaker','rod'],
+    type:['Индикатор'], phHint: 13
+  },
+  'BaOH2+phenol': {
+    eq:'Фенолфталеин + Ba(OH)₂ → малина-қызыл',
+    products:[{ f:'Фенолфталеин', n:'Индикатор', s:'→ МАЛИНА', c:'#e91e63' }],
+    fx:'colorChange', liqC:'rgba(219,39,119,0.70)',
+    desc:'💗 Фенолфталеин сілтілі ортада МАЛИНА боялады!',
+    cond:'Бөлме температурасы', heat:false, equip:['beaker','rod'],
+    type:['Индикатор'], phHint: 13
+  },
+  'CaOH2+phenol': {
+    eq:'Фенолфталеин + Ca(OH)₂ → малина-қызыл',
+    products:[{ f:'Фенолфталеин', n:'Индикатор', s:'→ МАЛИНА', c:'#e91e63' }],
+    fx:'colorChange', liqC:'rgba(219,39,119,0.70)',
+    desc:'💗 Фенолфталеин сілтілі ортада МАЛИНА боялады.',
+    cond:'Бөлме температурасы', heat:false, equip:['beaker','rod'],
+    type:['Индикатор'], phHint: 12
+  },
+  'HCl+methylo': {
+    eq:'МетилОранж + HCl → қызыл-алқызыл',
+    products:[{ f:'МетилОранж', n:'Индикатор', s:'→ ҚЫЗЫЛ', c:'#f44336' }],
+    fx:'colorChange', liqC:'rgba(220,38,38,0.68)',
+    desc:'🔴 Метил оранж қышқыл ортада (pH&lt;3.1) <strong>ҚЫЗЫЛ-АЛҚЫЗЫЛ</strong> боялады.',
+    cond:'Бөлме температурасы', heat:false, equip:['beaker','rod'],
+    type:['Индикатор'], phHint: 1
+  },
+  'H2SO4+methylo': {
+    eq:'МетилОранж + H₂SO₄ → қызыл',
+    products:[{ f:'МетилОранж', n:'Индикатор', s:'→ ҚЫЗЫЛ', c:'#f44336' }],
+    fx:'colorChange', liqC:'rgba(220,38,38,0.68)',
+    desc:'🔴 Метил оранж қышқыл ортада ҚЫЗЫЛ боялады.',
+    cond:'Бөлме температурасы', heat:false, equip:['beaker','rod'],
+    type:['Индикатор'], phHint: 1
+  },
+  'methylo+NaOH': {
+    eq:'МетилОранж + NaOH → сары',
+    products:[{ f:'МетилОранж', n:'Индикатор', s:'→ САРЫ', c:'#ffeb3b' }],
+    fx:'colorChange', liqC:'rgba(234,179,8,0.68)',
+    desc:'🟡 Метил оранж сілтілі ортада (pH&gt;4.4) <strong>САРЫ</strong> боялады.',
+    cond:'Бөлме температурасы', heat:false, equip:['beaker','rod'],
+    type:['Индикатор'], phHint: 13
+  },
+  'methylo+KOH': {
+    eq:'МетилОранж + KOH → сары',
+    products:[{ f:'МетилОранж', n:'Индикатор', s:'→ САРЫ', c:'#ffeb3b' }],
+    fx:'colorChange', liqC:'rgba(234,179,8,0.68)',
+    desc:'🟡 Метил оранж сілтілі ортада САРЫ боялады.',
+    cond:'Бөлме температурасы', heat:false, equip:['beaker','rod'],
+    type:['Индикатор'], phHint: 13
+  },
+};
+
+/* ======================================================
+   EQUIPMENT
+====================================================== */
+const EQUIP = {
+  beaker:     { e:'🧪', n:'Химиялық стакан' },
+  flask:      { e:'⚗️', n:'Колба' },
+  rod:        { e:'🥢', n:'Шыны таяқша' },
+  thermometer:{ e:'🌡️', n:'Термометр' },
+  burner:     { e:'🕯️', n:'Спирт шамы' },
+  exhaust:    { e:'🌬️', n:'Тяга шкафы' },
+  pipette:    { e:'💉', n:'Пипетка' },
+  spatula:    { e:'🥄', n:'Шпатель' },
+};
+
+/* ======================================================
+   STATE
+====================================================== */
+let sel = [null, null];
+let timers = [];
+
+/* ======================================================
+   BUILD CHEM PANEL
+====================================================== */
+function buildPanel() {
+  const panel = document.getElementById('chemPanel');
+  // keep hint-box
+  const hint = panel.querySelector('.hint-box');
+  panel.innerHTML = '';
+  if (hint) panel.appendChild(hint);
+
+  const cats = [
+    { key:'acids',      label:'🔴 Қышқылдар',  css:'cat-acid' },
+    { key:'bases',      label:'🔵 Негіздер',    css:'cat-base' },
+    { key:'salts',      label:'🟢 Тұздар',      css:'cat-salt' },
+    { key:'indicators', label:'🔮 Индикаторлар',css:'cat-indic' },
+  ];
+
+  cats.forEach(cat => {
+    const wrap = document.createElement('div');
+    wrap.className = 'category';
+
+    const hdr = document.createElement('div');
+    hdr.className = `cat-header ${cat.css}`;
+    hdr.textContent = cat.label;
+    wrap.appendChild(hdr);
+
+    chemicals[cat.key].forEach(c => {
+      const item = document.createElement('div');
+      item.className = 'chem-item';
+      item.id = 'ci-' + c.id;
+      item.onclick = () => pickChem(c);
+
+      // visual icon
+      const cv = document.createElement('div');
+      cv.className = 'cv ' + cvClass(c.cv.type);
+      cv.style.setProperty('--c1', c.cv.bg);
+      cv.style.border = `1px solid ${c.cv.border}`;
+
+      // small label inside
+      const lbl = document.createElement('div');
+      lbl.className = 'cv-text';
+      lbl.textContent = c.formula.replace(/[₀-₉]/g,'').substring(0,4);
+      cv.appendChild(lbl);
+
+      const info = document.createElement('div');
+      info.className = 'ci';
+      info.innerHTML = `
+        <div class="ci-formula">${c.formula}</div>
+        <div class="ci-name">${c.name}</div>
+        <div class="ci-state" style="color:${dangerColor(c.danger)}">
+          ${stateEmoji(c.state)} ${stateName(c.state)}
+        </div>`;
+
+      item.appendChild(cv);
+      item.appendChild(info);
+      wrap.appendChild(item);
+    });
+
+    panel.appendChild(wrap);
+  });
+}
+
+function cvClass(t) {
+  return { liquid:'cv-liquid', crystal:'cv-crystal', powder:'cv-powder',
+           pellet:'cv-pellet', indic:'cv-indic' }[t] || 'cv-liquid';
+}
+function dangerColor(d) {
+  return d==='danger'?'#f44336': d==='caution'?'#ff9800': '#4caf50';
+}
+function stateEmoji(s) {
+  return {liquid:'💧',solid:'🔷',gas:'💨',suspension:'🌫️'}[s]||'•';
+}
+function stateName(s) {
+  return {liquid:'Сұйық',solid:'Қатты',gas:'Газ',suspension:'Суспензия'}[s]||s;
+}
+
+/* ======================================================
+   PICK CHEMICAL
+====================================================== */
+function pickChem(c) {
+  // deselect if already selected
+  if (sel[0]?.id === c.id) { desel(0); return; }
+  if (sel[1]?.id === c.id) { desel(1); return; }
+
+  if (!sel[0])      { selSlot(0, c); }
+  else if (!sel[1]) { selSlot(1, c); }
+  else {
+    // replace oldest (slot 0), shift
+    desel(0); desel(1);
+    selSlot(0, sel[1] || c);  // keep slot1 chem in slot0 position? Actually shift:
+    // restart
+    selSlot(0, sel[1] === null ? c : sel[1]);
+    sel[1] = null;
+    selSlot(1, c);
+    return;
+  }
+  refreshSlots();
+}
+
+function selSlot(i, c) {
+  if (sel[i]) document.getElementById('ci-'+sel[i].id)?.classList.remove('sel'+(i+1));
+  sel[i] = c;
+  document.getElementById('ci-'+c.id)?.classList.add('sel'+(i+1));
+  refreshSlots();
+}
+
+function desel(i) {
+  if (sel[i]) document.getElementById('ci-'+sel[i].id)?.classList.remove('sel'+(i+1));
+  sel[i] = null;
+  refreshSlots();
+}
+
+function refreshSlots() {
+  const s1 = document.getElementById('slot1');
+  const s2 = document.getElementById('slot2');
+
+  if (sel[0]) {
+    s1.classList.add('filled');
+    s1.innerHTML = `<div class="slot-lbl">1-ші реактив</div>
+      <div class="slot-f" style="color:#f44336">${sel[0].formula}</div>
+      <div class="slot-n">${sel[0].name}</div>`;
+  } else {
+    s1.classList.remove('filled');
+    s1.innerHTML = `<div class="slot-lbl">1-ші реактив</div>
+      <div style="color:#37474f;font-size:.75em;">— таңдалмаған —</div>`;
+  }
+
+  if (sel[1]) {
+    s2.classList.add('filled');
+    s2.innerHTML = `<div class="slot-lbl">2-ші реактив</div>
+      <div class="slot-f" style="color:#2196f3">${sel[1].formula}</div>
+      <div class="slot-n">${sel[1].name}</div>`;
+  } else {
+    s2.classList.remove('filled');
+    s2.innerHTML = `<div class="slot-lbl">2-ші реактив</div>
+      <div style="color:#37474f;font-size:.75em;">— таңдалмаған —</div>`;
+  }
+
+  document.getElementById('reactBtn').disabled = !(sel[0] && sel[1]);
+}
+
+/* ======================================================
+   FIND REACTION
+====================================================== */
+function findRxn(a, b) {
+  return RXN[a+'+'+b] || RXN[b+'+'+a] || null;
+}
+
+/* ======================================================
+   CLEAR
+====================================================== */
+function doClear() {
+  if (sel[0]) document.getElementById('ci-'+sel[0].id)?.classList.remove('sel1');
+  if (sel[1]) document.getElementById('ci-'+sel[1].id)?.classList.remove('sel2');
+  sel = [null, null];
+  refreshSlots();
+  clearBeaker();
+  document.getElementById('infoPanel').innerHTML = `
+    <div class="no-rxn">
+      <div class="big">⚗️</div>
+      <p>Сол жақтан <strong>екі реактив</strong> таңдаңыз да, <strong style="color:#00e676;">«Реакция жүргіз»</strong> батырмасын басыңыз.</p>
+    </div>`;
+  document.getElementById('equipShelf').innerHTML =
+    '<div style="color:#37474f;font-size:.68em;">Реактивтерді таңдаңыз...</div>';
+}
+
+function clearBeaker() {
+  timers.forEach(t => clearTimeout(t));
+  timers = [];
+  const bl = document.getElementById('bLiquid');
+  const bp = document.getElementById('bPrecip');
+  bl.style.height = '0';
+  bl.style.backgroundColor = 'transparent';
+  bp.style.height = '0';
+  bp.style.backgroundColor = 'transparent';
+  document.getElementById('bBubbles').innerHTML = '';
+  document.getElementById('bSteam').innerHTML = '';
+  document.getElementById('bwrap').classList.remove('shaking','glowing');
+}
+
+/* ======================================================
+   DO REACTION
+====================================================== */
+function doReact() {
+  if (!sel[0] || !sel[1]) return;
+  const rxn = findRxn(sel[0].id, sel[1].id);
+  clearBeaker();
+
+  if (!rxn || rxn.fx === 'none') { showNoRxn(rxn); return; }
+
+  showInfo(rxn);
+  animateRxn(rxn);
+}
+
+/* ======================================================
+   ANIMATION ENGINE
+====================================================== */
+function animateRxn(rxn) {
+  const bwrap = document.getElementById('bwrap');
+  const bl = document.getElementById('bLiquid');
+  const bp = document.getElementById('bPrecip');
+
+  // 1. Fill liquid
+  bl.style.backgroundColor = rxn.liqC;
+  const t1 = setTimeout(() => { bl.style.height = '110px'; }, 150);
+  timers.push(t1);
+
+  // 2. Shake beaker
+  const t2 = setTimeout(() => {
+    bwrap.classList.add('shaking');
+    setTimeout(() => bwrap.classList.remove('shaking'), 1100);
+  }, 400);
+  timers.push(t2);
+
+  // 2b. Flash the beaker area briefly
+  const t2b = setTimeout(() => {
+    bwrap.style.animation = 'reaction-flash 0.6s ease forwards';
+    setTimeout(() => { bwrap.style.animation = ''; }, 700);
+  }, 800);
+  timers.push(t2b);
+
+  // 3. Effect
+  const t3 = setTimeout(() => {
+    if (rxn.fx === 'precipitate')    runPrecipitate(rxn, bp);
+    else if (rxn.fx === 'gas')       runBubbles(rxn);
+    else if (rxn.fx === 'neutralization') runNeutralization(rxn, bwrap);
+    else if (rxn.fx === 'colorChange')    runColorChange(rxn);
+  }, 800);
+  timers.push(t3);
+}
+
+function runPrecipitate(rxn, bp) {
+  const cont = document.getElementById('bBubbles');
+  for (let i = 0; i < 35; i++) {
+    const t = setTimeout(() => {
+      const p = document.createElement('div');
+      const sz = 4 + Math.random() * 9;
+      p.style.cssText = `
+        position:absolute;
+        width:${sz}px;height:${sz}px;
+        left:${5 + Math.random()*88}%;
+        top:0;
+        background:${rxn.precipC};
+        border-radius:${Math.random()>.5?'3px':'50%'};
+        border:1px solid rgba(0,0,0,0.18);
+        box-shadow:0 2px 6px rgba(0,0,0,0.25);
+        animation:settle-down ${.5+Math.random()*.8}s ease-in forwards;
+        opacity:1;
+      `;
+      cont.appendChild(p);
+      setTimeout(() => p.remove(), 3000);
+    }, i * 70);
+    timers.push(t);
+  }
+  const t2 = setTimeout(() => {
+    bp.style.backgroundColor = rxn.precipC;
+    bp.style.height = '26px';
+    bp.style.boxShadow = `0 0 12px ${rxn.precipC}`;
+  }, 1800);
+  timers.push(t2);
+}
+
+function runBubbles(rxn) {
+  const cont = document.getElementById('bBubbles');
+  const scont = document.getElementById('bSteam');
+  let n = 0;
+  const iv = setInterval(() => {
+    if (n++ > 60) { clearInterval(iv); return; }
+    const b = document.createElement('div');
+    const sz = 6 + Math.random() * 12;
+    b.style.cssText = `
+      position:absolute;
+      width:${sz}px;height:${sz}px;
+      left:${5 + Math.random()*85}%;
+      bottom:${Math.random()*20}px;
+      background:rgba(255,255,255,0.75);
+      border:2px solid rgba(49,130,206,0.7);
+      border-radius:50%;
+      box-shadow:0 0 6px rgba(49,130,206,0.4);
+      animation:bubble-rise ${.6+Math.random()*1.0}s ease-in forwards;
+    `;
+    cont.appendChild(b);
+    setTimeout(() => b.remove(), 2000);
+    // steam
+    if (n % 3 === 0) {
+      const s = document.createElement('div');
+      s.style.cssText = `
+        position:absolute;
+        width:22px;height:28px;
+        left:${20+Math.random()*60}%;
+        bottom:0;
+        background:rgba(148,163,184,0.55);
+        border-radius:50%;
+        filter:blur(5px);
+        animation:steam-up ${1.1+Math.random()*.8}s ease-in forwards;
+      `;
+      scont.appendChild(s);
+      setTimeout(() => s.remove(), 2500);
+    }
+  }, 80);
+}
+
+function runNeutralization(rxn, bwrap) {
+  const scont = document.getElementById('bSteam');
+  bwrap.classList.add('glowing');
+  setTimeout(() => bwrap.classList.remove('glowing'), 4000);
+  // vivid steam puffs
+  let n = 0;
+  const iv = setInterval(() => {
+    if (n++ > 18) { clearInterval(iv); return; }
+    const s = document.createElement('div');
+    const sz = 20 + Math.random() * 18;
+    s.style.cssText = `
+      position:absolute;
+      width:${sz}px;height:${sz}px;
+      left:${20+Math.random()*55}%;
+      bottom:0;
+      background:rgba(100,116,139,0.5);
+      border-radius:50%;
+      filter:blur(6px);
+      animation:steam-up ${1.5+Math.random()*.7}s ease-in forwards;
+    `;
+    scont.appendChild(s);
+    setTimeout(() => s.remove(), 3000);
+  }, 280);
+}
+
+function runColorChange(rxn) {
+  const cont = document.getElementById('bBubbles');
+  for (let i=0;i<14;i++) {
+    setTimeout(() => {
+      const sp = document.createElement('div');
+      const sz = 6 + Math.random()*8;
+      const colors = ['#805ad5','#d53f8c','#e53e3e','#dd6b20','#38a169'];
+      const c = colors[Math.floor(Math.random()*colors.length)];
+      sp.style.cssText = `
+        position:absolute;
+        width:${sz}px;height:${sz}px;
+        left:${Math.random()*90}%;
+        top:${Math.random()*80}%;
+        background:${c};
+        border-radius:50%;
+        box-shadow:0 0 8px ${c};
+        opacity:0.9;
+        animation:bubble-rise .6s ease forwards;
+      `;
+      cont.appendChild(sp);
+      setTimeout(()=>sp.remove(), 700);
+    }, i*120);
+  }
+}
+
+/* ======================================================
+   INFO PANEL
+====================================================== */
+function showInfo(rxn) {
+  const panel = document.getElementById('infoPanel');
+
+  const prodHTML = (rxn.products||[]).map(p=>`
+    <div class="prod-item">
+      <div class="prod-dot" style="background:${p.c}"></div>
+      <div>
+        <strong>${p.f}</strong>
+        <span style="color:#718096;font-size:.9em;"> — ${p.n}</span>
+        <span style="color:#2b6cb0;font-size:.85em;"> ${p.s}</span>
+      </div>
+    </div>`).join('');
+
+  const typeHTML = (rxn.type||[]).map(t =>
+    `<span class="badge ${typeBadgeColor(t)}">${t}</span>`).join('');
+
+  const equipHTML = (rxn.equip||[]).map(k => {
+    const e = EQUIP[k]; if(!e)return'';
+    return `<div class="equip-item">
+      <span class="equip-icon">${e.e}</span>
+      <span>${e.n}</span>
+    </div>`;
+  }).join('');
+
+  // pH hint
+  const ph = rxn.phHint || 7;
+  const phLeft = ((ph / 14) * 100).toFixed(1);
+
+  // product color box
+  const mainProd = rxn.products?.[0];
+
+  panel.innerHTML = `
+    <div class="info-sec">
+      <div class="info-ttl">⚗️ Реакция теңдеуі</div>
+      <div class="eq-box">${rxn.eq}</div>
+    </div>
+
+    ${mainProd ? `
+    <div class="info-sec">
+      <div class="info-ttl">🎨 Өнімнің түсі / сыртқы түрі</div>
+      <div class="prod-color-box" style="background:${mainProd.c};color:${textColor(mainProd.c)};">
+        ${mainProd.f} — ${mainProd.s}
+      </div>
+    </div>` : ''}
+
+    <div class="info-sec">
+      <div class="info-ttl">🧫 Реакция өнімдері</div>
+      ${prodHTML}
+    </div>
+
+    <div class="info-sec">
+      <div class="info-ttl">👁️ Байқалатын өзгерістер</div>
+      <div style="font-size:.78em;line-height:1.55;">${rxn.desc}</div>
+    </div>
+
+    <div class="info-sec">
+      <div class="info-ttl">🌡️ Жағдай және pH</div>
+      <div class="cond-row">
+        ${rxn.heat ? '<span class="flame-anim">🔥</span> Жылу бөлінеді ·' : '🌡️'}
+        ${rxn.cond}
+      </div>
+      <div class="ph-wrap" style="margin-top:8px;">
+        <div style="font-size:.68em;color:#718096;margin-bottom:3px;">pH шкаласы (шамамен)</div>
+        <div class="ph-bar">
+          <div class="ph-needle" style="left:${phLeft}%"></div>
+        </div>
+        <div class="ph-labels">
+          <span>0</span><span>4</span><span>7</span><span>10</span><span>14</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-sec">
+      <div class="info-ttl">🧰 Қажетті жабдықтар</div>
+      <div class="equip-shelf" style="border:none;background:transparent;padding:0;">
+        ${equipHTML || '<span style="color:#a0aec0;font-size:.75em;">Негізгі жабдықтар</span>'}
+      </div>
+    </div>
+
+    <div class="info-sec">
+      <div class="info-ttl">📚 Реакция түрі</div>
+      <div>${typeHTML}</div>
+    </div>
+
+    ${rxn.safety ? `
+    <div class="info-sec danger-sec">
+      <div class="info-ttl red">⚠️ Қауіпсіздік ережелері</div>
+      <div style="font-size:.75em;color:#c53030;line-height:1.5;">${rxn.safety}</div>
+    </div>` : ''}
+  `;
+
+  // Equipment shelf under beaker
+  document.getElementById('equipShelf').innerHTML =
+    equipHTML || '<div style="color:#a0aec0;font-size:.68em;">Стакан мен таяқша</div>';
+}
+
+function typeBadgeColor(t) {
+  if (t.includes('Тұндыру')||t.includes('Тұнба'))  return 'b-orange';
+  if (t.includes('Газ'))     return 'b-red';
+  if (t.includes('Бейтараптану')) return 'b-green';
+  if (t.includes('Индикатор'))   return 'b-blue';
+  if (t.includes('Сапалық'))     return 'b-orange';
+  if (t.includes('Жүрмейді'))    return 'b-red';
+  return 'b-blue';
+}
+
+function textColor(hex) {
+  // Simple luminance check
+  const r = parseInt(hex.slice(1,3)||'80',16);
+  const g = parseInt(hex.slice(3,5)||'80',16);
+  const b = parseInt(hex.slice(5,7)||'80',16);
+  return (r*.299 + g*.587 + b*.114) > 150 ? '#000' : '#fff';
+}
+
+function showNoRxn(rxn) {
+  const msg = rxn ? rxn.desc : 'Бұл екі зат арасында байқалатын реакция жоқ немесе мәліметтер базасына енгізілмеген.';
+  document.getElementById('infoPanel').innerHTML = `
+    <div class="info-sec" style="border-color:rgba(221,107,32,.3);">
+      <div class="info-ttl" style="color:#c05621;">⚠️ Реакция жүрмейді</div>
+      <div style="font-size:.8em;line-height:1.5;color:#c05621;">${msg}</div>
+    </div>
+    <div class="no-rxn">
+      <div class="big">🤷</div>
+      <p>Басқа реактивтер жұбын таңдаңыз</p>
+    </div>`;
+  const bl = document.getElementById('bLiquid');
+  bl.style.backgroundColor = 'rgba(100,100,100,0.18)';
+  setTimeout(()=>{ bl.style.height='50px'; }, 200);
+}
+
+/* ======================================================
+   INIT
+====================================================== */
+window.addEventListener('DOMContentLoaded', () => {
+  buildPanel();
+  // add hint box first
+  const panel = document.getElementById('chemPanel');
+  const hb = document.createElement('div');
+  hb.className = 'hint-box';
+  hb.innerHTML = '💡 <strong>1-ші реактив</strong> → <strong>2-ші реактив</strong> → <strong style="color:#38a169">Реакция жүргіз</strong>';
+  panel.prepend(hb);
+});
+</script>
+</body>
+</html>
